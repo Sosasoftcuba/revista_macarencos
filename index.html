@@ -48,6 +48,41 @@
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    <!-- ===== llms.txt: punto de entrada para agentes de IA (estándar llms-txt) ===== -->
+    <link rel="llms-txt" type="text/markdown" href="https://sosasoftcuba.github.io/revista_macarencos/llms.txt">
+    <meta name="llms-txt" content="https://sosasoftcuba.github.io/revista_macarencos/llms.txt">
+
+    <!-- ===== DATOS ESTRUCTURADOS JSON-LD PARA BUSCADORES Y AGENTES DE IA ===== -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "Asociación de Pedagogos de Cuba — Filial Santiago de Cuba",
+      "alternateName": "APC Filial Santiago",
+      "url": "https://sosasoftcuba.github.io/revista_macarencos/",
+      "logo": "https://sosasoftcuba.github.io/revista_macarencos/imagen/banner-header.png",
+      "email": "redaccion@apc-santiago.cu",
+      "description": "Asociación de Pedagogos de Cuba, Filial Santiago de Cuba. Promueve el pensamiento pedagógico, la investigación educativa y la práctica docente en la provincia y el país.",
+      "sameAs": ["https://www.facebook.com/apcfilialsantiago"]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "MAKARENKOS",
+      "alternateName": "Revista MAKARENKOS · Asociación de Pedagogos de Cuba",
+      "url": "https://sosasoftcuba.github.io/revista_macarencos/",
+      "description": "Revista informativa de la Asociación de Pedagogos de Cuba — Filial Santiago de Cuba. Artículos, novedades, eventos y premios sobre pedagogía y educación cubana.",
+      "inLanguage": "es",
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "Asociación de Pedagogos de Cuba — Filial Santiago de Cuba",
+        "url": "https://sosasoftcuba.github.io/revista_macarencos/"
+      }
+    }
+    </script>
+
     <style>
         @font-face {
             font-family: 'DMSerif';
@@ -950,68 +985,92 @@
     <!-- VENTANA DE RECOMENDACIÓN DE CURSOS (SALE A LOS 45 SEGUNDOS) -->
     <style>
         .modal-cursos-overlay {
-            display: none; 
+            display: none;
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.75); 
+            background: rgba(0, 0, 0, 0.45);
             z-index: 9999;
             align-items: center; justify-content: center;
-            padding: 20px;
+            padding: 16px;
         }
         .modal-cursos-content {
             background: #ffffff;
-            border-radius: 12px;
-            width: 100%; max-width: 480px;
-            overflow: hidden;
+            border-radius: 14px;
+            width: 100%; max-width: 360px;
+            max-height: 86vh;
+            overflow-y: auto;
             position: relative;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-            animation: slideUpModal 0.4s ease-out;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            animation: slideUpModal 0.35s ease-out;
             text-align: center;
             font-family: 'Poppins', sans-serif;
+            border: 3px solid transparent;
         }
         @keyframes slideUpModal {
-            from { transform: translateY(30px); opacity: 0; }
+            from { transform: translateY(20px); opacity: 0; }
             to { transform: translateY(0); opacity: 1; }
         }
+        /* Parpadeo al aparecer: 3 destellos del borde azul (seguro, <3 Hz) */
+        @keyframes parpadeoModal {
+            0%, 100% { border-color: rgba(3,158,214,0); box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
+            25%, 65% { border-color: rgba(3,158,214,0.9); box-shadow: 0 0 0 6px rgba(3,158,214,0.25), 0 10px 30px rgba(0,0,0,0.45); }
+        }
+        .modal-cursos-content.parpadeo {
+            animation: slideUpModal 0.35s ease-out, parpadeoModal 0.5s ease-in-out 3;
+        }
         .modal-cursos-close {
-            position: absolute; top: 10px; right: 15px;
-            background: none; border: none; color: #1a2630; font-size: 1.8rem;
-            cursor: pointer; line-height: 1; padding: 0; z-index: 10;
+            position: absolute; top: 8px; right: 12px;
+            background: rgba(255,255,255,0.7); border: none; color: #1a2630; font-size: 1.5rem;
+            cursor: pointer; line-height: 1; padding: 0 4px; z-index: 10; border-radius: 6px;
         }
         .modal-cursos-close:hover { color: #d32f2f; }
-        
+
         .modal-cursos-logo {
             background: linear-gradient(135deg, #039ed6, #0044cc);
-            padding: 25px 20px 15px;
+            padding: 14px 16px 10px;
             color: #ffffff;
         }
         .modal-cursos-logo h2 {
             font-family: 'DMSerif', serif;
-            font-size: 2rem; margin: 0; letter-spacing: 1px;
+            font-size: 1.4rem; margin: 0; letter-spacing: 1px;
             text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
         }
         .modal-cursos-logo p {
-            margin: 5px 0 0; font-size: 0.85rem; opacity: 0.9;
+            margin: 4px 0 0; font-size: 0.78rem; opacity: 0.9;
         }
-        
-        .modal-cursos-body { padding: 25px 25px 20px; }
-        .modal-cursos-body p { font-size: 1.05rem; color: #1a2630; margin-bottom: 20px; line-height: 1.5; }
+
+        .modal-cursos-body { padding: 16px 18px 16px; }
+        .modal-cursos-body p { font-size: 0.95rem; color: #1a2630; margin-bottom: 12px; line-height: 1.6; text-align: justify; hyphens: auto; -webkit-hyphens: auto; -ms-hyphens: auto; font-family: 'DMSerif', Georgia, 'Times New Roman', serif; }
+        .modal-cursos-body p.modal-cursos-lead { font-size: 1rem; font-weight: 700; color: #0044cc; margin-bottom: 10px; text-align: center; font-family: 'Poppins', sans-serif; line-height: 1.2; }
         .modal-cursos-body strong { color: #0044cc; }
-        
+
         .modal-cursos-btn {
             display: block; width: 100%;
             background: linear-gradient(135deg, #039ed6, #0044cc);
             color: #ffffff; text-decoration: none; font-weight: 600;
-            padding: 14px; border-radius: 6px; font-size: 1rem;
+            padding: 11px; border-radius: 6px; font-size: 0.95rem;
             transition: opacity 0.2s, transform 0.2s;
         }
         .modal-cursos-btn:hover { opacity: 0.95; transform: translateY(-2px); color: #fff; }
-        
+
         .modal-cursos-ahora-no {
-            display: block; margin-top: 15px; color: #777; font-size: 0.85rem;
+            display: block; margin-top: 10px; color: #777; font-size: 0.8rem;
             text-decoration: none; cursor: pointer; background: none; border: none;
-            width: 100%; text-align: center;
+            width: 100%; text-align: center; padding: 4px;
         }
         .modal-cursos-ahora-no:hover { text-decoration: underline; color: #333; }
+
+        /* Respeta a quienes configuran movimiento reducido */
+        @media (prefers-reduced-motion: reduce) {
+            .modal-cursos-content,
+            .modal-cursos-content.parpadeo { animation: none !important; }
+        }
+
+        /* Pantallas muy pequenas: aun mas compacto */
+        @media (max-width: 380px) {
+            .modal-cursos-overlay { padding: 10px; }
+            .modal-cursos-content { max-width: 100%; }
+            .modal-cursos-body p { font-size: 0.88rem; }
+        }
     </style>
 
     <div class="modal-cursos-overlay" id="modal-cursos-overlay">
@@ -1022,18 +1081,13 @@
             <p>Asociación de Pedagogos de Cuba · Filial Santiago de Cuba</p>
         </div>
         <div class="modal-cursos-body">
-            <p style="font-size:1.15rem; font-weight:700; color:#0044cc; margin-bottom:12px;">
+                        <p class="modal-cursos-lead">
                 ¿Está interesado en superarse?
             </p>
-            <p>
-                La <strong>Asociación de Pedagogos de Cuba</strong>, en su <strong>Filial Santiago de Cuba</strong>,
-                le brinda <strong>cursos académicos con equivalencia a 1 crédito académico o más</strong>,
-                en dependencia del curso.
-            </p>
-            <p>
-                En estos momentos <strong>estamos ofertando cursos</strong> que quizás le interesen.
-                Si está interesado en superarse, le recomendamos encarecidamente visitar nuestra
-                lista de ofertas de cursos.
+            <p lang="es">
+                La <strong>Asociación de Pedagogos de Cuba</strong> (Filial Santiago de Cuba) le ofrece
+                <strong>cursos académicos con equivalencia a 1 crédito o más</strong>. Si desea superarse,
+                le invitamos a conocer nuestra lista de <strong>ofertas actuales</strong>.
             </p>
             <a href="cursos.html" class="modal-cursos-btn">Ver ofertas de cursos</a>
             <button class="modal-cursos-ahora-no" id="modal-cursos-ahora-no">
@@ -1050,6 +1104,45 @@
     var btnAhoraNo = document.getElementById('modal-cursos-ahora-no');
 
     if (!modal) return;
+
+    var content = modal.querySelector('.modal-cursos-content');
+
+    // ---- Sonidito al aparecer (Web Audio API, sin archivo externo) ----
+    var audioCtx = null;
+    function getAudio() {
+        try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended' && audioCtx.resume) audioCtx.resume();
+            return audioCtx;
+        } catch (e) { return null; }
+    }
+    function sonidito() {
+        var ctx = getAudio();
+        if (!ctx) return;
+        try {
+            var now = ctx.currentTime;
+            [880, 1175].forEach(function(freq, i){
+                var t = now + i * 0.13;
+                var osc = ctx.createOscillator();
+                var g = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+                g.gain.setValueAtTime(0, t);
+                g.gain.linearRampToValueAtTime(0.16, t + 0.02);
+                g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+                osc.connect(g); g.connect(ctx.destination);
+                osc.start(t); osc.stop(t + 0.26);
+            });
+        } catch (e) {}
+    }
+    // Desbloquear audio en moviles (iOS/Android) al primer gesto del usuario
+    function unlockAudio() {
+        getAudio();
+        window.removeEventListener('touchstart', unlockAudio);
+        window.removeEventListener('pointerdown', unlockAudio);
+    }
+    window.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
+    window.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
 
     // ---- Configuración ----
     var PRIMERA_ESPERA = 30000;   // 30 s primera aparición
@@ -1092,6 +1185,13 @@
         estado.mostrados++;
         guardarEstado();
         modal.style.display = 'flex';
+        // Parpadeo del borde + sonidito al aparecer
+        if (content) {
+            content.classList.remove('parpadeo');
+            void content.offsetWidth;  // forzar reflow para reiniciar la animacion
+            content.classList.add('parpadeo');
+        }
+        sonidito();
         console.log('[MAKARENKOS] Modal mostrado (aparición ' + estado.mostrados + ' de ' + MAX_APARICIONES + ').');
 
         // Si ya llegamos al máximo, no programamos más apariciones automáticas
